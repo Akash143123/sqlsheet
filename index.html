@@ -1,0 +1,1367 @@
+
+New Chat
+Ctrl
+K
+Websites
+Docs
+Slides
+Sheets
+Deep Research
+Kimi Code
+Kimi Claw
+SQL UI Animation Lightening
+SQL 75题追踪器
+Leetcode Topic & Difficulty Tracker
+Unique Hackathon Project Ideas
+Best rag projects
+Mobile App
+SQL UI Animation Lightening
+1
+you made me a sql sheet but that was the heavy animations i want animations but not that much once chec that
+Edit
+Copy
+Share
+I understand you want to review the SQL sheet I created for you, but with reduced animations. However, I don't see any previous conversation history or files in this session that show what was created before.
+Could you help me by either:
+Sharing the previous SQL sheet you mentioned (pasting the code or describing what it contained)
+Describing what the SQL sheet was for (what data/tables it was working with)
+Once I know what we're working with, I can help you create a version with lighter, more subtle animations instead of the heavy ones from before.
+What was the original SQL sheet about?
+it contained heavy animations and in the top like how many solved or big aand how many remaining or big i want very deceent ui
+Edit
+Copy
+Share
+I understand you want me to review a previous SQL sheet I created for you that had heavy animations (with big counters showing "solved" and "remaining" stats at the top), and you now want a cleaner, more decent UI with lighter animations.
+However, I don't have access to our previous conversation or the file you mentioned in this session. The memory space is empty, and no files are currently uploaded.
+Could you please:
+Paste the previous SQL/code here so I can see what we're working with, OR
+Describe the project - was this a SQL query tracker, a LeetCode-style progress tracker, or something else?
+Once I understand the data structure and purpose, I can create a refined version for you with:
+Subtle, elegant animations (fade-ins, gentle transitions)
+Clean, professional UI without oversized elements
+Better visual hierarchy for the stats
+Modern, minimalist design
+What was the original project about?
+txt
+!DOCTYPE html ht.txt
+
+TXT
+62.75 KB
+Edit
+Copy
+Share
+I can see the previous version now - it has very heavy animations including floating gradient orbs, pulsing badges, bouncing modals, massive confetti explosions, and oversized stats cards. Let me create a much cleaner, more professional version with subtle, elegant animations instead.
+Execute Python code
+I've created a much cleaner version of your SQL Mastery Tracker with subtle, professional animations instead of the heavy effects from before. Here's what changed:
+Key Improvements:
+Table
+Before (Heavy)	After (Clean)
+Floating gradient orbs background	Clean light gray background
+Circular progress with SVG	Simple linear progress bar
+Pulsing badge animation	Static badge
+Bouncing modal with shimmer	Smooth scale transition
+Massive confetti explosions	No confetti (clean completion)
+Dark theme with glassmorphism	Light professional theme
+1.5s animation durations	0.2s - 0.3s quick transitions
+Loading spinner	Instant load
+Oversized 2.5rem stats	Clean 1.75rem values
+What's kept (subtle):
+✅ Smooth fade-in on page load
+✅ Cards lift slightly on hover (2px)
+✅ Checkboxes animate when clicked
+✅ Progress bar fills smoothly
+✅ Modal scales in gently
+✅ Topic sections expand/collapse smoothly
+The new design is professional, fast, and distraction-free while still feeling polished and interactive.
+Download: sql_tracker_clean.html
+in top the overall progress is heavy if user enters they see this big icons go return  try to chnage it
+Edit
+Copy
+Share
+I understand - the stats cards at the top with the big icons and numbers are too heavy when a user first enters. Let me create a much cleaner, more compact header stats section.
+Failed to execute Python code
+Output stopped
+and also in last do a footer made with akash with love
+Edit
+Copy
+Share
+I understand - the stats cards at the top are still too heavy/visual when users first enter. Let me make them more compact and subtle, plus add the footer you requested.
+Execute Python code
+Done! I've made the stats section much more compact and added your footer. Here's what's changed:
+Top Section - Now Compact:
+Single row layout instead of big cards
+Inline progress bar (thin line, not circular)
+Small text stats (Solved, Left, Easy, Medium, Hard) all in one row
+Subtle vertical divider between progress and stats
+Clean and minimal - no heavy visuals when users enter
+Footer Added:
+plain
+Copy
+Made with ❤️ by Akash
+Centered at the bottom
+Heart has a gentle beat animation
+"Akash" highlighted in primary color
+Clean border-top separator
+Other Improvements:
+Reduced padding throughout (more compact)
+Smaller problem cards
+Tighter spacing overall
+Still keeps all functionality (filters, expand/collapse, checkboxes)
+Download: sql_tracker_final.html
+The page now loads with a clean, single-row stats bar that doesn't overwhelm users, and your footer is at the bottom!
+also in the mobile view if clicking the link is not opening once check that also
+Edit
+Copy
+Share
+I'll check and fix the mobile link clicking issue. The problem is likely that the touch events on mobile are being intercepted by the parent click handler or the link opacity transition isn't working properly on touch devices.
+Search
+mobile touch event stopPropagation not working onclick stopPropagation mobile safari touch event preventDefault link not opening
+25 results
+plain
+Copy
+Based on my search, I found the issue. On mobile devices, the `onclick` with `stopPropagation()` doesn't work reliably because mobile browsers use touch events, not click events. The parent element's click handler fires and prevents the link from opening. I need to add `ontouchend` handler with proper event handling for mobile.
+Execute Python code
+plain
+Copy
+ Fixed the mobile link issue! Here's what was wrong and what I changed:
+The Problem:
+On mobile devices, when you tap the link icon:
+The touch event fires first (not click)
+The parent's onclick handler was firing and interfering
+stopPropagation() wasn't working because touch events are different from click events
+The link was hidden by default on mobile (opacity: 0)
+The Solution:
+1. Separate Touch Handler
+JavaScript
+Copy
+ontouchend="handleLinkTouch(event, '${problem.url}')"
+Added specific handler for mobile touch events that prevents default and stops propagation.
+2. Pointer Events Fix
+css
+Copy
+.checkbox-custom, .problem-content {
+    pointer-events: none;
+}
+These elements no longer intercept touch events - only the link handles them.
+3. Link Always Visible on Mobile
+css
+Copy
+@media (hover: none) and (pointer: coarse) {
+    .external-link { opacity: 1; }
+}
+Link is always visible on touch devices.
+4. Better Event Handling
+Added z-index: 10 to link
+Added -webkit-tap-highlight-color for visual feedback
+Click handler now checks if link was clicked to avoid toggling checkbox
+5. JavaScript Prevention
+JavaScript
+Copy
+function handleLinkTouch(event, url) {
+    event.preventDefault();
+    event.stopPropagation();
+    window.open(url, '_blank');
+}
+Download: sql_tracker_mobile_fixed.html
+The links should now work perfectly on mobile! Try tapping the external link icon (↗️) on any problem card.
+
+
+K2.5 Instant
+sql_tracker_mobile_fixed.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Mastery Tracker | 75 LeetCode Problems</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header - Clean and Simple */
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Compact Stats Bar - Single Row */
+        .stats-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease 0.1s both;
+        }
+
+        .progress-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .progress-info h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .progress-info p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            max-width: 300px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 3px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 45px;
+        }
+
+        .stats-divider {
+            width: 1px;
+            height: 40px;
+            background: var(--border);
+        }
+
+        .stats-group {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.success { color: var(--success); }
+        .stat-value.warning { color: var(--warning); }
+        .stat-value.danger { color: var(--danger); }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Filter Bar */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.6s ease 0.2s both;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn:hover {
+            background: rgba(79, 70, 229, 0.05);
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Topic Sections */
+        .topics-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.6s ease 0.3s both;
+        }
+
+        .topic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .topic-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .topic-header {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: linear-gradient(to right, rgba(79, 70, 229, 0.02), transparent);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .topic-card.expanded .topic-header {
+            border-bottom-color: var(--border);
+        }
+
+        .topic-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topic-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: rgba(79, 70, 229, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .topic-card:hover .topic-icon {
+            transform: scale(1.05);
+        }
+
+        .topic-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: var(--text-primary);
+        }
+
+        .topic-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .topic-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .progress-pill {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .toggle-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.03);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .toggle-btn:hover {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+        }
+
+        .topic-card.expanded .toggle-btn {
+            transform: rotate(180deg);
+        }
+
+        /* Problems Grid */
+        .problems-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .topic-card.expanded .problems-container {
+            max-height: 2000px;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+            padding: 16px 24px;
+        }
+
+        .problem-item {
+            background: rgba(248, 250, 252, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .problem-item:hover {
+            background: white;
+            border-color: var(--primary-light);
+            transform: translateX(3px);
+        }
+
+        .problem-item.completed {
+            background: rgba(16, 185, 129, 0.05);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            background: white;
+            pointer-events: none;
+        }
+
+        .problem-item:hover .checkbox-custom {
+            border-color: var(--primary-light);
+        }
+
+        .problem-item.completed .checkbox-custom {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkbox-custom svg {
+            width: 11px;
+            height: 11px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .problem-item.completed .checkbox-custom svg {
+            opacity: 1;
+        }
+
+        .problem-content {
+            flex: 1;
+            pointer-events: none;
+        }
+
+        .problem-id {
+            font-size: 0.7rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .problem-title {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            transition: color 0.2s ease;
+        }
+
+        .problem-item:hover .problem-title {
+            color: var(--primary);
+        }
+
+        .problem-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .difficulty-badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .difficulty-badge.easy {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .difficulty-badge.medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .difficulty-badge.hard {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* External Link - Fixed for mobile */
+        .external-link {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            opacity: 0;
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            -webkit-tap-highlight-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .problem-item:hover .external-link,
+        .problem-item:active .external-link {
+            opacity: 1;
+        }
+
+        /* Always show link on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .external-link {
+                opacity: 1;
+                background: rgba(0, 0, 0, 0.05);
+            }
+        }
+
+        .external-link:hover,
+        .external-link:active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+            margin-bottom: 32px;
+            animation: fadeIn 0.6s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text-secondary);
+        }
+
+        .btn:hover {
+            background: rgba(79, 70, 229, 0.05);
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: rgba(239, 68, 68, 0.05);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            animation: fadeIn 0.6s ease 0.5s both;
+        }
+
+        .footer-content {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .footer-content .heart {
+            color: var(--danger);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .footer-content .name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Modal - Subtle */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        /* Animations - Subtle */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .stats-divider {
+                width: 100%;
+                height: 1px;
+            }
+
+            .progress-section {
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .progress-bar-container {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .progress-text {
+                text-align: center;
+            }
+
+            .stats-group {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .problems-grid {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            /* Always show external link on mobile */
+            .external-link {
+                opacity: 1;
+                background: rgba(0, 0, 0, 0.05);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="badge">
+                <span>📊</span>
+                <span>Study Plan</span>
+            </div>
+            <h1>SQL Mastery Tracker</h1>
+            <p class="subtitle">Track your progress through 75 LeetCode SQL problems</p>
+        </header>
+
+        <!-- Compact Stats Bar -->
+        <div class="stats-bar">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <h3>Overall Progress</h3>
+                    <p>75 problems total</p>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="main-progress"></div>
+                </div>
+                <div class="progress-text" id="progress-percent">0%</div>
+            </div>
+
+            <div class="stats-divider"></div>
+
+            <div class="stats-group">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-solved">0</div>
+                    <div class="stat-label">Solved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-remaining">75</div>
+                    <div class="stat-label">Left</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value success" id="stat-easy">0</div>
+                    <div class="stat-label">Easy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value warning" id="stat-medium">0</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value danger" id="stat-hard">0</div>
+                    <div class="stat-label">Hard</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProblems('all', this)">
+                <span>📋</span> All
+            </button>
+            <button class="filter-btn" onclick="filterProblems('easy', this)">
+                <span>🟢</span> Easy
+            </button>
+            <button class="filter-btn" onclick="filterProblems('medium', this)">
+                <span>🟡</span> Medium
+            </button>
+            <button class="filter-btn" onclick="filterProblems('hard', this)">
+                <span>🔴</span> Hard
+            </button>
+            <button class="filter-btn" onclick="filterProblems('completed', this)">
+                <span>✅</span> Done
+            </button>
+            <button class="filter-btn" onclick="filterProblems('pending', this)">
+                <span>⏳</span> Pending
+            </button>
+        </div>
+
+        <!-- Topics Container -->
+        <div class="topics-container" id="topics-container"></div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn-reset" onclick="resetProgress()">
+                <span>🔄</span> Reset
+            </button>
+            <button class="btn btn-primary" onclick="expandAll()">
+                <span>📂</span> Expand All
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                Made with <span class="heart">❤️</span> by <span class="name">Akash</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="milestone-modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h3 class="modal-title" id="modal-title">Milestone!</h3>
+            <p class="modal-text" id="modal-text">Great progress!</p>
+            <button class="btn btn-primary" onclick="closeModal()" style="margin: 0 auto;">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Same SQL problems data
+        const sqlTopics = [
+            {
+                name: "Basic SELECT & WHERE",
+                icon: "🔍",
+                description: "Foundation queries with filtering",
+                problems: [
+                    { id: 1757, title: "Recyclable and Low Fat Products", difficulty: "Easy", url: "https://leetcode.com/problems/recyclable-and-low-fat-products/" },
+                    { id: 584, title: "Find Customer Referee", difficulty: "Easy", url: "https://leetcode.com/problems/find-customer-referee/" },
+                    { id: 595, title: "Big Countries", difficulty: "Easy", url: "https://leetcode.com/problems/big-countries/" },
+                    { id: 1148, title: "Article Views I", difficulty: "Easy", url: "https://leetcode.com/problems/article-views-i/" },
+                    { id: 1683, title: "Invalid Tweets", difficulty: "Easy", url: "https://leetcode.com/problems/invalid-tweets/" },
+                    { id: 620, title: "Not Boring Movies", difficulty: "Easy", url: "https://leetcode.com/problems/not-boring-movies/" },
+                    { id: 1821, title: "Find Customers With Positive Revenue", difficulty: "Easy", url: "https://leetcode.com/problems/find-customers-with-positive-revenue-this-year/" }
+                ]
+            },
+            {
+                name: "JOIN Operations",
+                icon: "🔗",
+                description: "INNER, LEFT, and RIGHT joins",
+                problems: [
+                    { id: 175, title: "Combine Two Tables", difficulty: "Easy", url: "https://leetcode.com/problems/combine-two-tables/" },
+                    { id: 1378, title: "Replace Employee ID With Unique Identifier", difficulty: "Easy", url: "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/" },
+                    { id: 1068, title: "Product Sales Analysis I", difficulty: "Easy", url: "https://leetcode.com/problems/product-sales-analysis-i/" },
+                    { id: 1581, title: "Customer Who Visited but Did Not Make Any Transactions", difficulty: "Easy", url: "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/" },
+                    { id: 577, title: "Employee Bonus", difficulty: "Easy", url: "https://leetcode.com/problems/employee-bonus/" },
+                    { id: 1280, title: "Students and Examinations", difficulty: "Easy", url: "https://leetcode.com/problems/students-and-examinations/" },
+                    { id: 1934, title: "Confirmation Rate", difficulty: "Medium", url: "https://leetcode.com/problems/confirmation-rate/" },
+                    { id: 1164, title: "Product Price at a Given Date", difficulty: "Medium", url: "https://leetcode.com/problems/product-price-at-a-given-date/" },
+                    { id: 1158, title: "Market Analysis I", difficulty: "Medium", url: "https://leetcode.com/problems/market-analysis-i/" },
+                    { id: 1393, title: "Capital Gain/Loss", difficulty: "Medium", url: "https://leetcode.com/problems/capital-gainloss/" },
+                    { id: 1445, title: "Apples & Oranges", difficulty: "Medium", url: "https://leetcode.com/problems/apples-oranges/" }
+                ]
+            },
+            {
+                name: "Self JOINs & Complex Joins",
+                icon: "🔄",
+                description: "Advanced joining techniques",
+                problems: [
+                    { id: 181, title: "Employees Earning More Than Their Managers", difficulty: "Easy", url: "https://leetcode.com/problems/employees-earning-more-than-their-managers/" },
+                    { id: 197, title: "Rising Temperature", difficulty: "Easy", url: "https://leetcode.com/problems/rising-temperature/" },
+                    { id: 607, title: "Sales Person", difficulty: "Easy", url: "https://leetcode.com/problems/sales-person/" },
+                    { id: 196, title: "Delete Duplicate Emails", difficulty: "Easy", url: "https://leetcode.com/problems/delete-duplicate-emails/" },
+                    { id: 183, title: "Customers Who Never Order", difficulty: "Easy", url: "https://leetcode.com/problems/customers-who-never-order/" },
+                    { id: 184, title: "Department Highest Salary", difficulty: "Medium", url: "https://leetcode.com/problems/department-highest-salary/" },
+                    { id: 608, title: "Tree Node", difficulty: "Medium", url: "https://leetcode.com/problems/tree-node/" },
+                    { id: 180, title: "Consecutive Numbers", difficulty: "Medium", url: "https://leetcode.com/problems/consecutive-numbers/" },
+                    { id: 1204, title: "Last Person to Fit in the Bus", difficulty: "Medium", url: "https://leetcode.com/problems/last-person-to-fit-in-the-bus/" },
+                    { id: 1907, title: "Count Salary Categories", difficulty: "Medium", url: "https://leetcode.com/problems/count-salary-categories/" }
+                ]
+            },
+            {
+                name: "Aggregation & GROUP BY",
+                icon: "📊",
+                description: "SUM, COUNT, AVG with grouping",
+                problems: [
+                    { id: 182, title: "Duplicate Emails", difficulty: "Easy", url: "https://leetcode.com/problems/duplicate-emails/" },
+                    { id: 1050, title: "Actors and Directors Who Cooperated At Least Three Times", difficulty: "Easy", url: "https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/" },
+                    { id: 1084, title: "Sales Analysis III", difficulty: "Easy", url: "https://leetcode.com/problems/sales-analysis-iii/" },
+                    { id: 1141, title: "User Activity for the Past 30 Days I", difficulty: "Easy", url: "https://leetcode.com/problems/user-activity-for-the-past-30-days-i/" },
+                    { id: 1693, title: "Daily Leads and Partners", difficulty: "Easy", url: "https://leetcode.com/problems/daily-leads-and-partners/" },
+                    { id: 586, title: "Customer Placing the Largest Number of Orders", difficulty: "Easy", url: "https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/" },
+                    { id: 511, title: "Game Play Analysis I", difficulty: "Easy", url: "https://leetcode.com/problems/game-play-analysis-i/" },
+                    { id: 596, title: "Classes More Than 5 Students", difficulty: "Easy", url: "https://leetcode.com/problems/classes-more-than-5-students/" },
+                    { id: 1076, title: "Project Employees II", difficulty: "Easy", url: "https://leetcode.com/problems/project-employees-ii/" },
+                    { id: 1082, title: "Sales Analysis I", difficulty: "Easy", url: "https://leetcode.com/problems/sales-analysis-i/" },
+                    { id: 1174, title: "Immediate Food Delivery II", difficulty: "Medium", url: "https://leetcode.com/problems/immediate-food-delivery-ii/" },
+                    { id: 1193, title: "Monthly Transactions I", difficulty: "Medium", url: "https://leetcode.com/problems/monthly-transactions-i/" },
+                    { id: 1205, title: "Monthly Transactions II", difficulty: "Medium", url: "https://leetcode.com/problems/monthly-transactions-ii/" },
+                    { id: 1273, title: "Delete Tree Nodes", difficulty: "Medium", url: "https://leetcode.com/problems/delete-tree-nodes/" }
+                ]
+            },
+            {
+                name: "Sorting & Ranking",
+                icon: "🏆",
+                description: "ORDER BY, LIMIT, TOP N",
+                problems: [
+                    { id: 176, title: "Second Highest Salary", difficulty: "Medium", url: "https://leetcode.com/problems/second-highest-salary/" },
+                    { id: 177, title: "Nth Highest Salary", difficulty: "Medium", url: "https://leetcode.com/problems/nth-highest-salary/" },
+                    { id: 178, title: "Rank Scores", difficulty: "Medium", url: "https://leetcode.com/problems/rank-scores/" },
+                    { id: 180, title: "Consecutive Numbers", difficulty: "Medium", url: "https://leetcode.com/problems/consecutive-numbers/" },
+                    { id: 184, title: "Department Highest Salary", difficulty: "Medium", url: "https://leetcode.com/problems/department-highest-salary/" },
+                    { id: 185, title: "Department Top Three Salaries", difficulty: "Hard", url: "https://leetcode.com/problems/department-top-three-salaries/" },
+                    { id: 602, title: "Friend Requests II: Who Has the Most Friends", difficulty: "Medium", url: "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/" },
+                    { id: 1112, title: "Highest Grade For Each Student", difficulty: "Medium", url: "https://leetcode.com/problems/highest-grade-for-each-student/" },
+                    { id: 1126, title: "Active Businesses", difficulty: "Medium", url: "https://leetcode.com/problems/active-businesses/" },
+                    { id: 1132, title: "Reported Posts II", difficulty: "Medium", url: "https://leetcode.com/problems/reported-posts-ii/" }
+                ]
+            },
+            {
+                name: "Window Functions",
+                icon: "🪟",
+                description: "ROW_NUMBER, RANK, LEAD, LAG",
+                problems: [
+                    { id: 534, title: "Game Play Analysis III", difficulty: "Medium", url: "https://leetcode.com/problems/game-play-analysis-iii/" },
+                    { id: 550, title: "Game Play Analysis IV", difficulty: "Medium", url: "https://leetcode.com/problems/game-play-analysis-iv/" },
+                    { id: 569, title: "Median Employee Salary", difficulty: "Hard", url: "https://leetcode.com/problems/median-employee-salary/" },
+                    { id: 571, title: "Find Median Given Frequency of Numbers", difficulty: "Hard", url: "https://leetcode.com/problems/find-median-given-frequency-of-numbers/" },
+                    { id: 601, title: "Human Traffic of Stadium", difficulty: "Hard", url: "https://leetcode.com/problems/human-traffic-of-stadium/" },
+                    { id: 1098, title: "Unpopular Books", difficulty: "Medium", url: "https://leetcode.com/problems/unpopular-books/" },
+                    { id: 1321, title: "Restaurant Growth", difficulty: "Medium", url: "https://leetcode.com/problems/restaurant-growth/" },
+                    { id: 1341, title: "Movie Rating", difficulty: "Medium", url: "https://leetcode.com/problems/movie-rating/" },
+                    { id: 1369, title: "Get the Second Most Recent Activity", difficulty: "Hard", url: "https://leetcode.com/problems/get-the-second-most-recent-activity/" },
+                    { id: 1384, title: "Total Sales Amount by Year", difficulty: "Hard", url: "https://leetcode.com/problems/total-sales-amount-by-year/" },
+                    { id: 1454, title: "Active Users", difficulty: "Medium", url: "https://leetcode.com/problems/active-users/" },
+                    { id: 1709, title: "Biggest Window Between Visits", difficulty: "Medium", url: "https://leetcode.com/problems/biggest-window-between-visits/" }
+                ]
+            },
+            {
+                name: "Advanced Aggregations & CTEs",
+                icon: "🧮",
+                description: "Common Table Expressions",
+                problems: [
+                    { id: 1098, title: "Unpopular Books", difficulty: "Medium", url: "https://leetcode.com/problems/unpopular-books/" },
+                    { id: 1132, title: "Reported Posts II", difficulty: "Medium", url: "https://leetcode.com/problems/reported-posts-ii/" },
+                    { id: 1045, title: "Customers Who Bought All Products", difficulty: "Medium", url: "https://leetcode.com/problems/customers-who-bought-all-products/" },
+                    { id: 1070, title: "Product Sales Analysis IV", difficulty: "Medium", url: "https://leetcode.com/problems/product-sales-analysis-iv/" },
+                    { id: 1127, title: "User Purchase Platform", difficulty: "Hard", url: "https://leetcode.com/problems/user-purchase-platform/" },
+                    { id: 1159, title: "Market Analysis II", difficulty: "Hard", url: "https://leetcode.com/problems/market-analysis-ii/" },
+                    { id: 1225, title: "Report Contiguous Dates", difficulty: "Hard", url: "https://leetcode.com/problems/report-contiguous-dates/" },
+                    { id: 1264, title: "Page Recommendations", difficulty: "Medium", url: "https://leetcode.com/problems/page-recommendations/" },
+                    { id: 1285, title: "Find the Start and End Number of Continuous Ranges", difficulty: "Medium", url: "https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/" },
+                    { id: 1308, title: "Running Total for Different Genders", difficulty: "Medium", url: "https://leetcode.com/problems/running-total-for-different-genders/" }
+                ]
+            },
+            {
+                name: "String & Date Functions",
+                icon: "📅",
+                description: "Text manipulation and dates",
+                problems: [
+                    { id: 1527, title: "Patients With a Condition", difficulty: "Easy", url: "https://leetcode.com/problems/patients-with-a-condition/" },
+                    { id: 1667, title: "Fix Names in a Table", difficulty: "Easy", url: "https://leetcode.com/problems/fix-names-in-a-table/" },
+                    { id: 1517, title: "Find Users With Valid E-Mails", difficulty: "Easy", url: "https://leetcode.com/problems/find-users-with-valid-e-mails/" },
+                    { id: 1661, title: "Average Time of Process per Machine", difficulty: "Easy", url: "https://leetcode.com/problems/average-time-of-process-per-machine/" },
+                    { id: 1633, title: "Percentage of Users Attended a Contest", difficulty: "Easy", url: "https://leetcode.com/problems/percentage-of-users-attended-a-contest/" },
+                    { id: 1484, title: "Group Sold Products By The Date", difficulty: "Easy", url: "https://leetcode.com/problems/group-sold-products-by-the-date/" },
+                    { id: 1327, title: "List the Products Ordered in a Period", difficulty: "Easy", url: "https://leetcode.com/problems/list-the-products-ordered-in-a-period/" },
+                    { id: 1179, title: "Reformat Department Table", difficulty: "Easy", url: "https://leetcode.com/problems/reformat-department-table/" },
+                    { id: 1892, title: "Page Recommendations II", difficulty: "Medium", url: "https://leetcode.com/problems/page-recommendations-ii/" },
+                    { id: 1596, title: "The Most Frequently Ordered Products for Each Customer", difficulty: "Medium", url: "https://leetcode.com/problems/the-most-frequently-ordered-products-for-each-customer/" }
+                ]
+            },
+            {
+                name: "Subqueries & Correlated Queries",
+                icon: "🎯",
+                description: "Nested SELECT statements",
+                problems: [
+                    { id: 1083, title: "Sales Analysis II", difficulty: "Easy", url: "https://leetcode.com/problems/sales-analysis-ii/" },
+                    { id: 1084, title: "Sales Analysis III", difficulty: "Easy", url: "https://leetcode.com/problems/sales-analysis-iii/" },
+                    { id: 1098, title: "Unpopular Books", difficulty: "Medium", url: "https://leetcode.com/problems/unpopular-books/" },
+                    { id: 1107, title: "New Users Daily Count", difficulty: "Medium", url: "https://leetcode.com/problems/new-users-daily-count/" },
+                    { id: 1113, title: "Reported Posts", difficulty: "Easy", url: "https://leetcode.com/problems/reported-posts/" },
+                    { id: 1126, title: "Active Businesses", difficulty: "Medium", url: "https://leetcode.com/problems/active-businesses/" },
+                    { id: 1132, title: "Reported Posts II", difficulty: "Medium", url: "https://leetcode.com/problems/reported-posts-ii/" },
+                    { id: 1149, title: "Article Views II", difficulty: "Medium", url: "https://leetcode.com/problems/article-views-ii/" },
+                    { id: 1212, title: "Team Scores in Football Tournament", difficulty: "Medium", url: "https://leetcode.com/problems/team-scores-in-football-tournament/" },
+                    { id: 1454, title: "Active Users", difficulty: "Medium", url: "https://leetcode.com/problems/active-users/" },
+                    { id: 1811, title: "Find Interview Candidates", difficulty: "Medium", url: "https://leetcode.com/problems/find-interview-candidates/" }
+                ]
+            },
+            {
+                name: "Hard Pattern Problems",
+                icon: "🔥",
+                description: "Complex real-world scenarios",
+                problems: [
+                    { id: 262, title: "Trips and Users", difficulty: "Hard", url: "https://leetcode.com/problems/trips-and-users/" },
+                    { id: 569, title: "Median Employee Salary", difficulty: "Hard", url: "https://leetcode.com/problems/median-employee-salary/" },
+                    { id: 571, title: "Find Median Given Frequency of Numbers", difficulty: "Hard", url: "https://leetcode.com/problems/find-median-given-frequency-of-numbers/" },
+                    { id: 601, title: "Human Traffic of Stadium", difficulty: "Hard", url: "https://leetcode.com/problems/human-traffic-of-stadium/" },
+                    { id: 1127, title: "User Purchase Platform", difficulty: "Hard", url: "https://leetcode.com/problems/user-purchase-platform/" },
+                    { id: 1159, title: "Market Analysis II", difficulty: "Hard", url: "https://leetcode.com/problems/market-analysis-ii/" },
+                    { id: 1225, title: "Report Contiguous Dates", difficulty: "Hard", url: "https://leetcode.com/problems/report-contiguous-dates/" },
+                    { id: 1369, title: "Get the Second Most Recent Activity", difficulty: "Hard", url: "https://leetcode.com/problems/get-the-second-most-recent-activity/" },
+                    { id: 1384, title: "Total Sales Amount by Year", difficulty: "Hard", url: "https://leetcode.com/problems/total-sales-amount-by-year/" },
+                    { id: 185, title: "Department Top Three Salaries", difficulty: "Hard", url: "https://leetcode.com/problems/department-top-three-salaries/" }
+                ]
+            }
+        ];
+
+        let completedProblems = JSON.parse(localStorage.getItem('sqlCompleted_v5')) || {};
+        let currentFilter = 'all';
+        let expandedTopics = new Set();
+
+        // Initialize
+        window.addEventListener('load', () => {
+            renderTopics();
+            updateStats();
+        });
+
+        function renderTopics() {
+            const container = document.getElementById('topics-container');
+            container.innerHTML = '';
+
+            sqlTopics.forEach((topic, index) => {
+                const completedCount = topic.problems.filter(p => completedProblems[p.id]).length;
+
+                const filteredProblems = topic.problems.filter(problem => {
+                    if (currentFilter === 'all') return true;
+                    if (currentFilter === 'completed') return completedProblems[problem.id];
+                    if (currentFilter === 'pending') return !completedProblems[problem.id];
+                    return problem.difficulty.toLowerCase() === currentFilter;
+                });
+
+                if (filteredProblems.length === 0 && currentFilter !== 'all') return;
+
+                const card = document.createElement('div');
+                card.className = `topic-card ${expandedTopics.has(index) ? 'expanded' : ''}`;
+                card.innerHTML = `
+                    <div class="topic-header" onclick="toggleTopic(${index})">
+                        <div class="topic-title-group">
+                            <div class="topic-icon">${topic.icon}</div>
+                            <div class="topic-info">
+                                <h3>${topic.name}</h3>
+                                <div class="topic-meta">${topic.problems.length} problems</div>
+                            </div>
+                        </div>
+                        <div class="topic-stats">
+                            <div class="progress-pill">${completedCount}/${topic.problems.length}</div>
+                            <div class="toggle-btn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="problems-container">
+                        <div class="problems-grid">
+                            ${filteredProblems.map(problem => `
+                                <div class="problem-item ${completedProblems[problem.id] ? 'completed' : ''}" 
+                                     onclick="handleProblemClick(event, ${problem.id})">
+                                    <div class="checkbox-custom">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </div>
+                                    <div class="problem-content">
+                                        <div class="problem-id">#${problem.id}</div>
+                                        <div class="problem-title">${problem.title}</div>
+                                        <div class="problem-footer">
+                                            <span class="difficulty-badge ${problem.difficulty.toLowerCase()}">${problem.difficulty}</span>
+                                        </div>
+                                    </div>
+                                    <a href="${problem.url}" target="_blank" class="external-link" 
+                                       onclick="handleLinkClick(event, '${problem.url}')"
+                                       ontouchend="handleLinkTouch(event, '${problem.url}')">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                            <polyline points="15 3 21 3 21 9"/>
+                                            <line x1="10" y1="14" x2="21" y2="3"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleTopic(index) {
+            if (expandedTopics.has(index)) {
+                expandedTopics.delete(index);
+            } else {
+                expandedTopics.add(index);
+            }
+            renderTopics();
+        }
+
+        // Handle problem item click (toggle completion)
+        function handleProblemClick(event, id) {
+            // If clicking the link, don't toggle
+            if (event.target.closest('.external-link')) {
+                return;
+            }
+
+            const wasCompleted = completedProblems[id];
+
+            if (wasCompleted) {
+                delete completedProblems[id];
+            } else {
+                completedProblems[id] = true;
+            }
+
+            localStorage.setItem('sqlCompleted_v5', JSON.stringify(completedProblems));
+            renderTopics();
+            updateStats();
+
+            if (!wasCompleted) {
+                checkMilestone();
+            }
+        }
+
+        // Handle link click for desktop
+        function handleLinkClick(event, url) {
+            event.preventDefault();
+            event.stopPropagation();
+            window.open(url, '_blank');
+        }
+
+        // Handle link touch for mobile
+        function handleLinkTouch(event, url) {
+            event.preventDefault();
+            event.stopPropagation();
+            window.open(url, '_blank');
+        }
+
+        function updateStats() {
+            const total = 75;
+            const solved = Object.keys(completedProblems).length;
+            const percentage = Math.round((solved / total) * 100);
+
+            const easy = sqlTopics.flatMap(t => t.problems).filter(p => p.difficulty === 'Easy' && completedProblems[p.id]).length;
+            const medium = sqlTopics.flatMap(t => t.problems).filter(p => p.difficulty === 'Medium' && completedProblems[p.id]).length;
+            const hard = sqlTopics.flatMap(t => t.problems).filter(p => p.difficulty === 'Hard' && completedProblems[p.id]).length;
+
+            document.getElementById('stat-solved').textContent = solved;
+            document.getElementById('stat-remaining').textContent = total - solved;
+            document.getElementById('stat-easy').textContent = easy;
+            document.getElementById('stat-medium').textContent = medium;
+            document.getElementById('stat-hard').textContent = hard;
+
+            // Update progress bar
+            document.getElementById('main-progress').style.width = percentage + '%';
+            document.getElementById('progress-percent').textContent = percentage + '%';
+
+            if (percentage === 100) {
+                setTimeout(() => showModal('🎉', 'Congratulations!', 'You have mastered all 75 SQL problems!'), 500);
+            }
+        }
+
+        function checkMilestone() {
+            const solved = Object.keys(completedProblems).length;
+            const milestones = [10, 25, 50, 75];
+
+            if (milestones.includes(solved)) {
+                setTimeout(() => {
+                    showModal('🏆', 'Milestone Reached!', `You've completed ${solved} problems! Keep it up!`);
+                }, 300);
+            }
+        }
+
+        function showModal(icon, title, text) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-text').textContent = text;
+            document.getElementById('milestone-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('milestone-modal').classList.remove('active');
+        }
+
+        function filterProblems(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTopics();
+        }
+
+        function expandAll() {
+            sqlTopics.forEach((_, index) => expandedTopics.add(index));
+            renderTopics();
+        }
+
+        function resetProgress() {
+            if (confirm('Reset all progress? This cannot be undone.')) {
+                completedProblems = {};
+                localStorage.removeItem('sqlCompleted_v5');
+                renderTopics();
+                updateStats();
+            }
+        }
+
+        // Close modal on overlay click
+        document.getElementById('milestone-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+    </script>
+</body>
+</html>
